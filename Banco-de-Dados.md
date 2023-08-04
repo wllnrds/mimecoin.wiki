@@ -12,7 +12,15 @@ CREATE TYPE "transaction_type" AS ENUM (
   'withdraw',
   'payment',
   'bonus',
-  'cashback'
+  'cashback',
+  'refund'
+);
+
+CREATE TYPE "transactionStatus" AS ENUM (
+  'pending',
+  'confirmed',
+  'cancelled',
+  'overdue'
 );
 
 CREATE TYPE "paymentStatus" AS ENUM (
@@ -100,7 +108,9 @@ CREATE TABLE "transaction" (
   "id_account" integer,
   "id_namespace" integer,
   "id_account_origin" integer,
-  "id_account_target" integer
+  "id_account_target" integer,
+  "status" transactionStatus,
+  "hash" varchar
 );
 
 CREATE TABLE "payment_order" (
@@ -138,6 +148,8 @@ CREATE INDEX ON "namespace_limit" ("id_namespace");
 
 CREATE INDEX ON "namespace_limit" ("expires_at");
 
+CREATE UNIQUE INDEX ON "account" ("id_customer", "namespace_code");
+
 CREATE INDEX ON "account" ("id_customer");
 
 CREATE INDEX ON "account" ("namespace_code");
@@ -173,6 +185,8 @@ COMMENT ON COLUMN "namespace_limit"."expires_at" IS 'diz que um limite pode expi
 COMMENT ON COLUMN "transaction"."amount" IS 'O valor é negativo sempre que for uma subtração da conta e positivo quando for uma adição';
 
 COMMENT ON COLUMN "transaction"."id_account" IS 'Cria um registro de transação para cada conta envolvida';
+
+COMMENT ON COLUMN "transaction"."hash" IS '[id_namespace] + [id_account_origin] + [type] + [amount] + [id_account_target] + [ pin ]';
 
 COMMENT ON COLUMN "payment_order"."digits" IS '46 digitos';
 

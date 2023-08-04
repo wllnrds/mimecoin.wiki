@@ -1,6 +1,8 @@
-[Arquivo SQL](https://github.com/walmeidaw/mimecoin/docs/db.sql)
+# Diagrama do [banco de dados](https://github.com/walmeidaw/mimecoin/wiki/Banco-de-Dados)
 
 ![MimeCoin (1)](https://github.com/walmeidaw/mimecoin/assets/1299063/09534291-3b74-428e-acde-2fe10314f7f0)
+
+## Descrição do banco DbDiagram
 
 ```dbdiagram
 Project MimeCoin {

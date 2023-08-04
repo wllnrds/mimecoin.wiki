@@ -1,10 +1,9 @@
 # Diagrama do [banco de dados](https://github.com/walmeidaw/mimecoin/wiki/Banco-de-Dados)
-
-![MimeCoin (1)](https://github.com/walmeidaw/mimecoin/assets/1299063/09534291-3b74-428e-acde-2fe10314f7f0)
+![MimeCoin (2)](https://github.com/walmeidaw/mimecoin/assets/1299063/cfcc0859-fd51-4bfc-81d5-fce6fa36bbb1)
 
 ## Descrição do banco DbDiagram
 
-```dbdiagram
+```
 Project MimeCoin {
   database_type: 'PostgreSQL'
 }
@@ -120,6 +119,8 @@ Table account{
 
   indexes{
     (namespace_code, account_number) [pk]
+    (id_customer, namespace_code) [unique]
+
     id_customer
     namespace_code
     account_number
@@ -134,6 +135,14 @@ enum transaction_type{
   payment [note: "Uso de moeda virtual para pagamento"]
   bonus [note: "Crédito de bônus"]
   cashback [note: "Crédito de cashback"]
+  refund [note: "Reembolso"]
+}
+
+enum transactionStatus{
+  pending [note:"Pendente"]
+  confirmed [note: "Confirmada"]
+  cancelled [note: "Cancelada"]
+  overdue [note: "Vencido"]
 }
 
 Table transaction{
@@ -148,6 +157,9 @@ Table transaction{
   id_namespace integer [ref: > namespace.id ]
   id_account_origin integer [ref: > account.id ]
   id_account_target integer [ref: > account.id ]
+
+  status transactionStatus
+  hash varchar [ note: "[id_namespace] + [id_account_origin] + [type] + [amount] + [id_account_target] + [ pin ]"]
 
   indexes{
     type
